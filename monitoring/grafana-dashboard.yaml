@@ -1,4 +1,4 @@
-# Day 9 — Grafana picks this up automatically (sidecar watches label grafana_dashboard=1)
+# Grafana dashboard ConfigMap (sidecar watches label grafana_dashboard=1)
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -216,7 +216,7 @@ data:
         {
           "id": 7,
           "type": "timeseries",
-          "title": "5xx ratio by pod-template-hash (what the canary analysis sees)",
+          "title": "5xx error ratio by endpoint",
           "gridPos": {
             "x": 0,
             "y": 12,
@@ -235,8 +235,8 @@ data:
           },
           "targets": [
             {
-              "expr": "sum by (rollouts_pod_template_hash) (rate(phoenix_http_requests_total{namespace=~\"$namespace\",status=~\"5..\"}[1m])) / sum by (rollouts_pod_template_hash) (rate(phoenix_http_requests_total{namespace=~\"$namespace\"}[1m]))",
-              "legendFormat": "{{rollouts_pod_template_hash}}",
+              "expr": "sum by (path) (rate(phoenix_http_requests_total{namespace=~\"$namespace\",status=~\"5..\"}[1m])) / sum by (path) (rate(phoenix_http_requests_total{namespace=~\"$namespace\"}[1m]))",
+              "legendFormat": "{{path}}",
               "refId": "A"
             }
           ]

@@ -1,0 +1,18 @@
+﻿apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: phoenix-backend
+  namespace: phoenix-dev
+  labels:
+    app.kubernetes.io/part-of: phoenix
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: phoenix-backend
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      timeout: 10s
+      scheme: http
+  filterRunning: true
