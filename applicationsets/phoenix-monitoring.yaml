@@ -11,7 +11,7 @@ spec:
     targetRevision: main
     path: monitoring
   destination:
-    server: https://kubernetes.default.svc
+    server: https://34.14.154.222
     namespace: monitoring
   syncPolicy:
     automated: { prune: true, selfHeal: true }
